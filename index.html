@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe-I — coming soon</title>
+<meta name="description" content="Safe-I: family safety your child can see. SOS, location and healthy screen habits, built to follow the law of the country you live in.">
+<style>
+/* VOICE: calm, trustworthy, protective. IDEA: a single glowing iris, the brand mark, on a deep teal field.
+   PICTURE: the animated iris. COLOUR: ink teal ground, marigold eye, mist text. TYPE: Lexend. LAYOUT: one centred column. */
+:root{--ink:#0E3B43;--ink2:#09262B;--mist:#EEF4F3;--marigold:#F2A541;--leaf:#2E9E6A;--muted:#9FC0BD;--line:#2B5A62}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(1200px 700px at 50% -10%,#15505a 0%,var(--ink) 45%,var(--ink2) 100%);
+  color:var(--mist);font-family:'Lexend',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:max(6vw,22px);overflow-x:clip}
+.eye{width:clamp(96px,22vw,150px);aspect-ratio:1;border-radius:50%;border:9px solid var(--mist);
+  display:grid;place-items:center;position:relative;animation:breathe 4.8s ease-in-out infinite}
+.eye::after{content:"";position:absolute;inset:-9px;border-radius:50%;
+  box-shadow:0 0 44px 6px rgba(242,165,65,.35);animation:glow 4.8s ease-in-out infinite}
+.iris{width:56%;aspect-ratio:1;border-radius:50%;background:var(--marigold);display:grid;place-items:center}
+.pupil{width:38%;aspect-ratio:1;border-radius:50%;background:var(--ink)}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes glow{0%,100%{opacity:.5}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.eye,.eye::after{animation:none}}
+.brand{font-weight:600;letter-spacing:-.5px;font-size:clamp(34px,8vw,60px);margin:26px 0 0;line-height:1.02}
+.tag{font-weight:300;font-size:clamp(17px,4.4vw,24px);color:#CFE4E1;margin:10px 0 0;text-wrap:balance;max-width:20ch}
+.lead{font-size:clamp(15px,3.6vw,17px);color:var(--muted);margin:22px auto 0;max-width:46ch;line-height:1.6}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:#DCEBE9;
+  display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--leaf)}
+.note{margin:38px 0 0;font-size:13px;color:#7FA6A2}
+.foot{margin:10px 0 0;font-size:13px;color:#6E948F}
+.foot a{color:#CFE4E1;text-decoration:none;border-bottom:1px solid var(--line)}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="eye" role="img" aria-label="Safe-I logo: a glowing eye"><div class="iris"><div class="pupil"></div></div></div>
+  <h1 class="brand">Safe-I</h1>
+  <p class="tag">Safety your child can see.</p>
+  <p class="lead">A family-safety app built the honest way: your child always knows what you can see. One-tap SOS that works offline, live location and Safe Walk, and screen-time tools that build good habits instead of fights — set up to follow the law of the country you live in.</p>
+  <div class="pills">
+    <span class="pill"><span class="dot"></span>SOS &amp; Safe Walk</span>
+    <span class="pill"><span class="dot"></span>No secret monitoring</span>
+    <span class="pill"><span class="dot"></span>Healthy screen time</span>
+  </div>
+  <p class="note">Launching soon in India. Built for parents and children, privacy first.</p>
+  <p class="foot">We'll be live at <strong>safe-i.in</strong>. Questions? <a href="mailto:hello@safe-i.in">hello@safe-i.in</a></p>
+</body>
+</html>
