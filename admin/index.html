@@ -111,6 +111,7 @@ let CUR = "dashboard";
 
 const NAV = [
   ["dashboard","Dashboard"],
+  ["subscribers","Subscribers"],
   ["plans","Plans & Pricing"],
   ["features","Features"],
   ["branding","Branding & Fonts"],
@@ -296,6 +297,25 @@ function render(){
       <p class="muted" style="font-size:13.5px">Supported: India, United States, United Kingdom, Germany, France, Spain, Italy, Netherlands, Ireland, Canada, Australia, Brazil, UAE, Singapore, Saudi Arabia.</p>
       <p><b>Fixed by design:</b> the app is always visible to the child with a live indicator — covert/hidden mode is never offered, to stay inside child-protection law and Google Play policy.</p>
     </div>`;
+  }
+
+  if(CUR==="subscribers"){
+    el.innerHTML=`<h1>Subscribers</h1><p class="sub">Live subscriptions and payments, recorded automatically from Razorpay.</p>
+    <div class="grid3" id="subKpis"><div class="kpi"><div class="n">…</div><div class="l">Loading</div></div></div>
+    <div class="card"><b>Subscriptions</b><div id="subsTable" class="muted" style="margin-top:10px">Loading…</div></div>
+    <div class="card"><b>Payments</b><div id="paysTable" class="muted" style="margin-top:10px">Loading…</div></div>`;
+    api("GET","/admin/subscribers").then(d=>{
+      document.getElementById("subKpis").innerHTML=`
+        <div class="kpi"><div class="n">${d.activeCount}</div><div class="l">Active subscriptions</div></div>
+        <div class="kpi"><div class="n">₹${(d.revenuePaise/100).toLocaleString('en-IN')}</div><div class="l">Verified revenue</div></div>
+        <div class="kpi"><div class="n">${d.subscriptions.length}</div><div class="l">Total subscriptions</div></div>`;
+      document.getElementById("subsTable").innerHTML = d.subscriptions.length
+        ? `<table><thead><tr><th>Subscription</th><th>Plan</th><th>Status</th><th>Renews</th></tr></thead><tbody>${d.subscriptions.map(s=>`<tr><td style="font-size:12px">${esc(s.rz_subscription_id)}</td><td>${esc(s.plan_id)}</td><td><span class="pill ${s.status==='active'||s.status==='authenticated'?'on':'off'}">${esc(s.status)}</span></td><td>${s.current_end?new Date(Number(s.current_end)).toLocaleDateString('en-IN'):'—'}</td></tr>`).join("")}</tbody></table>`
+        : "No subscriptions yet. They'll appear here as customers subscribe.";
+      document.getElementById("paysTable").innerHTML = d.payments.length
+        ? `<table><thead><tr><th>Payment</th><th>Amount</th><th>Status</th><th>Email</th></tr></thead><tbody>${d.payments.map(p=>`<tr><td style="font-size:12px">${esc(p.rz_payment_id)}</td><td>${p.amount?'₹'+(p.amount/100).toLocaleString('en-IN'):'—'}</td><td>${esc(p.status)}</td><td>${esc(p.email)}</td></tr>`).join("")}</tbody></table>`
+        : "No payments yet.";
+    }).catch(e=>{document.getElementById("subsTable").textContent=e.message;});
   }
 
   if(CUR==="settings"){
