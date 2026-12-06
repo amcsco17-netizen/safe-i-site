@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Safe-I — Parental Safety App Your Child Can See | Kids Safety, Screen Time & Location, DPDP-Compliant (India)</title>
 <meta name="description" content="Safe-I is a transparent, law-compliant parental control and child-safety app for India and 15 countries. SOS, live location, screen-time limits, web filter, on-device risk alerts and more — always visible to your child, never hidden spyware. Built by AMCS Pvt. Ltd." />
-<meta name="keywords" content="parental control app, child safety app, kids safety app India, parental control India, screen time app, DPDP compliant parental control, child location tracker consent, SOS app for kids, cyberbullying protection, child online safety, family safety app, best parental control app 2026, app to monitor child phone legally, screen time limit app, child web filter, safe internet for kids, digital wellbeing for children, parental control without spying" />
+<meta name="keywords" content="parental control app, child safety app, kids safety app India, parental control India, best parental control app 2026, screen time app, screen time limit app for kids, DPDP compliant parental control, child location tracker with consent, live location app for parents, SOS app for kids, child safety SOS, cyberbullying protection app, online predator protection, grooming detection app, child online safety India, family safety app, safe internet for kids, kids web filter app, block adult sites on child phone, app to monitor child phone legally, legal parental monitoring India, transparent parental control, parental control without spying, non-spyware parental app, digital wellbeing for children, geofencing app for kids, safe walk to school app, app install approval for kids, social media age block, screen addiction solution for kids, best child safety app for Android, parental control for Android India, kids phone monitoring with consent, Safe-I app, Safe I parental app, child protection app India, exam time screen lock, study mode app for students, parental control Hindi, bachon ki safety app" />
 <meta name="author" content="AMCS Pvt. Ltd." />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://safe-i.in/" />
@@ -52,8 +52,14 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type":"Question","name":"Is Safe-I spyware?","acceptedAnswer":{"@type":"Answer","text":"No. Safe-I is always visible to the child with a live on-screen indicator. There is no hidden mode. This is required by child-protection law and app-store policy, and it builds trust between parent and child."}},
-        {"@type":"Question","name":"Is Safe-I legal in India?","acceptedAnswer":{"@type":"Answer","text":"Yes. Safe-I is built to comply with India's Digital Personal Data Protection Act (DPDP) and adapts automatically to the laws of each of the 15 countries it supports."}},
-        {"@type":"Question","name":"What does Safe-I cost?","acceptedAnswer":{"@type":"Answer","text":"Core safety features are free forever. Silver, Gold and Platinum plans add more, each with a 3-day free trial."}}
+        {"@type":"Question","name":"Is Safe-I legal in India?","acceptedAnswer":{"@type":"Answer","text":"Yes. Safe-I is built to comply with India's Digital Personal Data Protection Act (DPDP) with verifiable parental consent and data stored in India, and adapts automatically to the laws of each of the 15 countries it supports."}},
+        {"@type":"Question","name":"Can my child see what I've turned on?","acceptedAnswer":{"@type":"Answer","text":"Always. A small green light appears whenever a safety feature is active, and premium guardian tools such as screen view, camera and listen are approved once at setup and keep the light on the entire time they are in use."}},
+        {"@type":"Question","name":"Does Safe-I read my child's messages?","acceptedAnswer":{"@type":"Answer","text":"No. Risk detection for grooming, bullying and explicit content runs entirely on the device. You are told the type and level of a risk, never the actual messages, which stay private."}},
+        {"@type":"Question","name":"What does Safe-I cost?","acceptedAnswer":{"@type":"Answer","text":"Core safety — SOS, live location, Safe Walk, risk alerts and a basic web filter — is free forever. Silver, Gold and Platinum plans add more features, each with a 3-day free trial."}},
+        {"@type":"Question","name":"Which devices does Safe-I support?","acceptedAnswer":{"@type":"Answer","text":"Safe-I launches on Android, with the parent dashboard available on any browser. iOS support is planned."}},
+        {"@type":"Question","name":"How is Safe-I different from other parental control apps?","acceptedAnswer":{"@type":"Answer","text":"Most monitoring apps hide and spy, which is illegal in many countries and bannable on app stores. Safe-I protects children openly with a visible indicator, on-device risk detection, verifiable consent and data stored in your region."}},
+        {"@type":"Question","name":"Does Safe-I work without internet?","acceptedAnswer":{"@type":"Answer","text":"Core safety still works offline on the device — screen-time limits, app rules and the web filter keep enforcing. Live location, alerts and SOS delivery resume the moment the phone reconnects."}},
+        {"@type":"Question","name":"How do I set up Safe-I?","acceptedAnswer":{"@type":"Answer","text":"Install Safe-I on your child's Android phone, pair it to your parent dashboard with a one-time code, give verifiable consent, and switch on the protections that fit your child's age. Setup takes a few minutes and your child sees exactly what is on."}}
       ]
     }
   ]
@@ -239,12 +245,110 @@
   .fcard p{font-size:13.5px;color:var(--onInk-muted);margin:0}
   @media(max-width:860px){.fgrid{grid-template-columns:1fr}}
 </style>
+<style>
+  .showcase{padding:10px 0 4px}
+  .phones{display:flex;gap:20px;overflow-x:auto;padding:14px 2px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .phones::-webkit-scrollbar{height:7px}.phones::-webkit-scrollbar-thumb{background:#d7d2c7;border-radius:10px}
+  .phone{flex:0 0 228px;scroll-snap-align:center}
+  .pf{position:relative;width:228px;height:462px;border-radius:34px;background:#0E3B43;padding:9px;box-shadow:0 22px 50px rgba(14,59,67,.26)}
+  .pf .scr{position:relative;width:100%;height:100%;border-radius:27px;overflow:hidden;background:#F7F5F0;display:flex;flex-direction:column}
+  .pf .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:80px;height:16px;background:#0E3B43;border-radius:0 0 12px 12px;z-index:5}
+  .sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 13px 7px;font-size:10px;color:#0E3B43;font-weight:700}
+  .live{display:inline-flex;align-items:center;gap:5px;background:rgba(46,158,106,.14);color:#2E9E6A;padding:3px 8px;border-radius:999px;font-size:9px;font-weight:800;white-space:nowrap}
+  .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#2E9E6A;animation:lp 1.8s infinite}
+  @keyframes lp{0%{box-shadow:0 0 0 0 rgba(46,158,106,.5)}70%{box-shadow:0 0 0 7px rgba(46,158,106,0)}100%{box-shadow:0 0 0 0 rgba(46,158,106,0)}}
+  .pcap{text-align:center;font-size:13.5px;color:var(--ink);margin-top:12px;font-weight:700}
+  .pcap small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:2px}
+  .tile{background:#fff;border-radius:11px;padding:9px;text-align:center;box-shadow:0 2px 8px rgba(14,59,67,.06)}
+  .tile .e{font-size:17px}.tile b{font-size:9.5px;color:var(--ink);display:block;margin-top:2px}
+</style>
 <section class="features" id="features">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow" style="color:var(--marigold)">Everything in one app</span>
       <h2>One app. Every layer of safety.</h2>
       <p>From life-saving emergencies to everyday screen balance — grouped the way families actually think about safety.</p>
+    </div>
+
+    <!-- ===== APP SCREEN SHOWCASE ===== -->
+    <div class="showcase reveal">
+      <div class="phones">
+
+        <div class="phone">
+          <div class="pf"><div class="notch"></div><div class="scr">
+            <div class="sbar"><span>9:41</span><span class="live">Visible to child</span></div>
+            <div style="padding:4px 13px 0">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px"><div style="width:24px;height:24px;border-radius:7px;background:#0E3B43;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800">S</div><b style="font-size:12.5px;color:#0E3B43">Safe-I</b></div>
+              <div style="background:linear-gradient(135deg,#2E9E6A,#37b47d);color:#fff;border-radius:16px;padding:15px;text-align:center"><div style="font-size:30px">🛡️</div><div style="font-weight:800;font-size:14px;margin-top:3px">Protected</div><div style="font-size:9.5px;opacity:.92">All safety layers active</div></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+                <div class="tile"><div class="e">🆘</div><b>SOS</b></div>
+                <div class="tile"><div class="e">📍</div><b>Location</b></div>
+                <div class="tile"><div class="e">⏱️</div><b>Screen time</b></div>
+                <div class="tile"><div class="e">🌐</div><b>Web filter</b></div>
+              </div>
+            </div>
+          </div></div>
+          <div class="pcap">Safety home<small>One glance — everything green</small></div>
+        </div>
+
+        <div class="phone">
+          <div class="pf"><div class="notch"></div><div class="scr">
+            <div class="sbar"><span>9:41</span><span class="live">Visible to child</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px">
+              <div style="width:118px;height:118px;border-radius:50%;background:radial-gradient(circle,#ff6a6a,#e23b3b);display:grid;place-items:center;color:#fff;font-weight:900;font-size:24px;letter-spacing:1px;box-shadow:0 12px 30px rgba(226,59,59,.45)">SOS</div>
+              <div style="margin-top:18px;font-size:13px;color:#0E3B43;font-weight:800">Alert sent ✓</div>
+              <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-top:4px;line-height:1.4">3 guardians notified with your<br>live location</div>
+            </div>
+          </div></div>
+          <div class="pcap">One-tap SOS<small>Always free, never paywalled</small></div>
+        </div>
+
+        <div class="phone">
+          <div class="pf"><div class="notch"></div><div class="scr">
+            <div class="sbar"><span>9:41</span><span class="live">Visible to child</span></div>
+            <div style="flex:1;position:relative;background:linear-gradient(135deg,#eaf3ee,#dfeef0);overflow:hidden">
+              <div style="position:absolute;inset:0;background-image:linear-gradient(#cfe0dc 1px,transparent 1px),linear-gradient(90deg,#cfe0dc 1px,transparent 1px);background-size:32px 32px;opacity:.7"></div>
+              <div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:rgba(46,158,106,.12);border:2px dashed rgba(46,158,106,.6)"></div>
+              <div style="position:absolute;top:42%;left:50%;transform:translate(-50%,-85%);font-size:28px">📍</div>
+              <div style="position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:12px;padding:9px 11px;box-shadow:0 6px 18px rgba(14,59,67,.14)"><b style="font-size:11.5px;color:#0E3B43">Near School</b><div style="font-size:9.5px;color:var(--muted)">In safe zone · updated just now</div></div>
+            </div>
+          </div></div>
+          <div class="pcap">Live location<small>Safe-zone alerts, shown openly</small></div>
+        </div>
+
+        <div class="phone">
+          <div class="pf"><div class="notch"></div><div class="scr">
+            <div class="sbar"><span>9:41</span><span class="live">Visible to child</span></div>
+            <div style="padding:14px 15px">
+              <div style="text-align:center;margin:4px 0 12px">
+                <div style="width:108px;height:108px;border-radius:50%;margin:0 auto;background:conic-gradient(#F2A541 0 72%,#ece7dd 0);display:grid;place-items:center">
+                  <div style="width:82px;height:82px;border-radius:50%;background:#fff;display:grid;place-items:center"><div style="text-align:center"><div style="font-weight:800;font-size:16px;color:#0E3B43">1h 48m</div><div style="font-size:9px;color:var(--muted)">of 2h 30m</div></div></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;color:#0E3B43;font-weight:600"><span>▶️ Video</span><span>52m</span></div><div style="height:6px;background:#ece7dd;border-radius:6px;margin-top:3px"><div style="width:62%;height:100%;background:#F2A541;border-radius:6px"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;color:#0E3B43;font-weight:600"><span>🎮 Games</span><span>36m</span></div><div style="height:6px;background:#ece7dd;border-radius:6px;margin-top:3px"><div style="width:42%;height:100%;background:#F2A541;border-radius:6px"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;font-size:10px;color:#0E3B43;font-weight:600"><span>📚 Study</span><span>20m</span></div><div style="height:6px;background:#ece7dd;border-radius:6px;margin-top:3px"><div style="width:24%;height:100%;background:#2E9E6A;border-radius:6px"></div></div></div>
+              </div>
+            </div>
+          </div></div>
+          <div class="pcap">Screen-time<small>Gentle limits + earned time</small></div>
+        </div>
+
+        <div class="phone">
+          <div class="pf"><div class="notch"></div><div class="scr">
+            <div class="sbar"><span>9:41</span><span class="live">Live — child can see</span></div>
+            <div style="flex:1;display:flex;flex-direction:column;padding:13px;gap:10px">
+              <div style="flex:1;border-radius:14px;background:linear-gradient(135deg,#0E3B43,#15545f);position:relative;display:grid;place-items:center;color:rgba(255,255,255,.45);font-size:11px">Screen view
+                <span class="live" style="position:absolute;top:9px;left:9px;background:rgba(46,158,106,.22)">On air</span>
+              </div>
+              <div style="background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(14,59,67,.06)"><div style="font-size:11px;color:#0E3B43;font-weight:700">🔒 PIN-gated · green light on</div><div style="font-size:9.5px;color:var(--muted);margin-top:2px">Platinum guardian tools — never covert</div></div>
+            </div>
+          </div></div>
+          <div class="pcap">Guardian tools<small>Consent-based, light always on</small></div>
+        </div>
+
+      </div>
     </div>
 
     <div class="fgroup reveal">
@@ -527,8 +631,23 @@
       <div class="why-card reveal"><div class="ic" style="background:#fef6e7">📵</div><h3>No message snooping</h3><p>Risk detection runs on-device. Private conversations are never uploaded, read, or stored.</p></div>
       <div class="why-card reveal"><div class="ic" style="background:#fdecea">🌍</div><h3>Data residency</h3><p>Your family's data stays in your region — in India, that's a Mumbai data centre — never shipped off without safeguards.</p></div>
     </div>
+
+    <div class="trust-strip reveal">
+      <div class="tb"><span>✅</span> DPDP-compliant</div>
+      <div class="tb"><span>🇮🇳</span> Data stored in India</div>
+      <div class="tb"><span>👁️</span> Always visible — no spyware</div>
+      <div class="tb"><span>🔐</span> End-to-end encrypted</div>
+      <div class="tb"><span>🧾</span> Verifiable parental consent</div>
+      <div class="tb"><span>▶️</span> Google Play policy-safe</div>
+      <div class="tb"><span>🌐</span> Lawful in 15 countries</div>
+    </div>
   </div>
 </section>
+<style>
+  .trust-strip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:30px}
+  .tb{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;color:var(--ink);box-shadow:var(--shadow)}
+  .tb span{font-size:15px}
+</style>
 
 <!-- ============ FAQ (SEO) ============ -->
 <style>
@@ -553,6 +672,9 @@
       <details><summary>Does Safe-I read my child's messages?</summary><p>No. Risk detection for grooming, bullying and explicit content runs entirely on the device. You're told the type and level of a risk — never the actual messages, which stay private.</p></details>
       <details><summary>What does it cost?</summary><p>Core safety — SOS, live location, Safe Walk, risk alerts and a basic web filter — is free forever. Silver, Gold and Platinum add more features, each with a 3-day free trial. See live prices above.</p></details>
       <details><summary>Which devices are supported?</summary><p>Safe-I launches on Android, with the parent dashboard available on any browser. iOS support is planned.</p></details>
+      <details><summary>How is Safe-I different from other parental control apps?</summary><p>Most "monitoring" apps hide and spy — which is illegal in many countries and bannable on app stores. Safe-I protects your child openly: a visible indicator, on-device risk detection, verifiable parental consent, and data kept in your region. Protection that respects your child builds trust instead of breaking it.</p></details>
+      <details><summary>Does Safe-I work when my child has no internet?</summary><p>Core safety still works offline on the device — screen-time limits, app rules and the web filter keep enforcing. Live location, alerts and SOS delivery resume the moment the phone reconnects.</p></details>
+      <details><summary>How do I set up Safe-I?</summary><p>Install Safe-I on your child's Android phone, pair it to your parent dashboard with a one-time code, give verifiable consent, and switch on the protections that fit your child's age. Setup takes a few minutes — and your child sees exactly what's on.</p></details>
     </div>
   </div>
 </section>
