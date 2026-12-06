@@ -569,7 +569,8 @@
   .about .lead2{max-width:800px;margin:0 auto 10px;text-align:center;color:var(--onInk);font-size:16.5px}
   .leaders{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
   .leader{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px;text-align:center}
-  .leader .av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:700;font-size:22px;color:#3a2a06;background:var(--marigold)}
+  .leader .av{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-weight:700;font-size:22px;color:#3a2a06;background:var(--marigold);overflow:hidden}
+  .leader .av img{width:100%;height:100%;object-fit:cover}
   .leader h4{color:#fff;font-size:15px;margin:0}
   .leader span{color:var(--onInk-muted);font-size:12.5px}
   .stats{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:40px}
@@ -593,7 +594,7 @@
     <p class="lead2 reveal" data-c="aboutIntro">Safe-I is created by <b>AMCS Pvt. Ltd.</b>, a dynamic, forward-thinking company based in Gujarat, India. For years AMCS has specialised in marketing, distribution, consultancy and innovative solutions across FMCG, OTC, Pharma, Diagnostics and Medical Devices — backed by a team with over 200 years of combined expertise.</p>
 
     <div class="founder reveal">
-      <div class="founder-photo"><div class="av-lg" id="founderAvatar">RS</div></div>
+      <div class="founder-photo"><img src="assets/rohit-sinha.jpg" alt="Rohit Sinha, Founder of Safe-I" loading="lazy" width="180" height="180"></div>
       <div class="founder-bio">
         <h3 data-c="founderName">Rohit Sinha</h3>
         <span class="role" data-c="founderRole">Founder, Safe-I</span>
@@ -609,7 +610,7 @@
     </div>
 
     <div class="leaders reveal">
-      <div class="leader"><div class="av">RS</div><h4>Rohit Sinha</h4><span>Founder</span></div>
+      <div class="leader"><div class="av"><img src="assets/rohit-sinha.jpg" alt="Rohit Sinha" loading="lazy"></div><h4>Rohit Sinha</h4><span>Founder</span></div>
       <div class="leader"><div class="av">VS</div><h4>Vandana Sinha</h4><span>HR Director</span></div>
     </div>
   </div>
