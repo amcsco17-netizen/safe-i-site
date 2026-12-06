@@ -39,6 +39,12 @@
   nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:#bcd2d0;padding:10px 12px;border-radius:10px;font:inherit;font-size:14.5px;cursor:pointer;margin-bottom:2px}
   nav button:hover{background:rgba(255,255,255,.06);color:#fff}
   nav button.active{background:var(--marigold);color:#3a2a06;font-weight:600}
+  .web-wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;align-items:start}
+  .web-form{max-height:none}
+  .web-prev{position:sticky;top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .web-prev .prevbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .web-prev iframe{width:100%;height:72vh;border:0;display:block;background:#fff}
+  @media(max-width:1000px){.web-wrap{grid-template-columns:1fr}.web-prev iframe{height:60vh}}
   main{padding:30px 34px;max-width:1040px}
   h1{font-size:22px;margin:0 0 3px;letter-spacing:-.02em}
   .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
@@ -111,7 +117,9 @@ let CUR = "dashboard";
 
 const NAV = [
   ["dashboard","Dashboard"],
+  ["leads","Leads & Enquiries"],
   ["subscribers","Subscribers"],
+  ["website","Website Content"],
   ["plans","Plans & Pricing"],
   ["features","Features"],
   ["branding","Branding & Fonts"],
@@ -120,6 +128,23 @@ const NAV = [
   ["integrations","Integrations"],
   ["compliance","Compliance"],
   ["settings","Settings"],
+];
+const SITE_FIELDS = [
+  ["heroBadge","Hero badge (top strip)","text"],
+  ["heroTitle","Hero headline","text"],
+  ["heroSubtitle","Hero subtitle","area"],
+  ["whyTitle","“Why Safe-I” heading","text"],
+  ["whyIntro","“Why Safe-I” intro","area"],
+  ["aboutIntro","About intro","area"],
+  ["founderName","Founder name","text"],
+  ["founderRole","Founder role","text"],
+  ["founderBio","Founder bio","area"],
+  ["consultancyIntro","Consultancy intro","area"],
+  ["ctaTitle","Closing heading","text"],
+  ["ctaText","Closing text","area"],
+  ["contactPhone","Contact phone (landline)","text"],
+  ["contactMobile","Contact mobile","text"],
+  ["contactWhatsApp","WhatsApp number","text"],
 ];
 
 function toast(msg,err){const t=document.getElementById("toast");t.textContent=msg;t.className="toast show"+(err?" err":"");setTimeout(()=>t.className="toast",2200);}
@@ -318,6 +343,54 @@ function render(){
     }).catch(e=>{document.getElementById("subsTable").textContent=e.message;});
   }
 
+  if(CUR==="leads"){
+    el.innerHTML=`<h1>Leads & Enquiries</h1><p class="sub">Everyone who asked to buy or registered interest on safe-i.in. These come straight to you.</p>
+    <div class="grid3" id="leadKpis"><div class="kpi"><div class="n">…</div><div class="l">Loading</div></div></div>
+    <div class="card"><div id="leadsTable" class="muted">Loading…</div></div>`;
+    api("GET","/admin/leads").then(d=>{
+      const purchases=d.leads.filter(l=>l.kind==='purchase').length;
+      document.getElementById("leadKpis").innerHTML=`
+        <div class="kpi"><div class="n" style="color:var(--marigold)">${d.newCount}</div><div class="l">New / unread</div></div>
+        <div class="kpi"><div class="n">${purchases}</div><div class="l">Purchase requests</div></div>
+        <div class="kpi"><div class="n">${d.leads.length}</div><div class="l">Total leads</div></div>`;
+      document.getElementById("leadsTable").innerHTML = d.leads.length
+        ? `<table><thead><tr><th>Name</th><th>Contact</th><th>Type</th><th>Plan</th><th>When</th><th>Status</th><th></th></tr></thead><tbody>${d.leads.map(l=>`<tr>
+            <td><b>${esc(l.name)}</b>${l.message?`<div class="muted" style="font-size:12px;max-width:260px">${esc(l.message)}</div>`:''}</td>
+            <td style="font-size:13px">${l.phone?`<a href="tel:${esc(l.phone)}">${esc(l.phone)}</a><br>`:''}${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:''}</td>
+            <td><span class="tag">${l.kind==='purchase'?'Purchase':'Interest'}</span></td>
+            <td>${esc(l.plan_interest)||'—'}</td>
+            <td style="font-size:12.5px">${new Date(l.created_at).toLocaleString('en-IN')}</td>
+            <td><span class="pill ${l.status==='new'?'on':'off'}">${esc(l.status)}</span></td>
+            <td style="white-space:nowrap">
+              ${l.status==='new'?`<button class="btn ghost sm" onclick="setLead('${l.id}','contacted')">Mark done</button>`:`<button class="btn ghost sm" onclick="setLead('${l.id}','new')">Reopen</button>`}
+              <button class="btn danger sm" onclick="delLead('${l.id}')">Delete</button>
+            </td></tr>`).join("")}</tbody></table>`
+        : "No leads yet. As people enquire or choose a plan on the site, they'll appear here.";
+    }).catch(e=>{document.getElementById("leadsTable").textContent=e.message;});
+  }
+
+  if(CUR==="website"){
+    const c=s.siteContent||{}; const n=s.notifications||{};
+    el.innerHTML=`<h1>Website Content</h1><p class="sub">Edit the live safe-i.in copy. It previews on the right as you type, and goes live when you save.</p>
+    <div class="web-wrap">
+      <div class="card web-form">
+        <label>Lead notification email</label>
+        <input id="w_leadEmail" value="${esc(n.leadEmail)}" placeholder="you@amcs.net.in">
+        <p class="hint">Where your enquiries and purchase requests are collected. (You can always see them under “Leads”.)</p>
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        ${SITE_FIELDS.map(([k,label,t])=>`<label>${label}</label>${t==='area'
+          ? `<textarea id="w_${k}" rows="3" oninput="previewContent()">${esc(c[k])}</textarea>`
+          : `<input id="w_${k}" value="${esc(c[k])}" oninput="previewContent()">`}`).join("")}
+        <button class="btn go" style="margin-top:16px" onclick="saveSite()">Save &amp; publish</button>
+        <p class="hint">Leave a field empty to keep the site's built-in wording.</p>
+      </div>
+      <div class="web-prev">
+        <div class="prevbar"><b>Live preview</b><button class="btn ghost sm" onclick="document.getElementById('prevFrame').src='/?t='+Date.now()">Reload</button></div>
+        <iframe id="prevFrame" src="/" onload="previewContent()"></iframe>
+      </div>
+    </div>`;
+  }
+
   if(CUR==="settings"){
     el.innerHTML=`<h1>Settings</h1><p class="sub">Admin access.</p>
     <div class="card"><b>Rotate admin key</b>
@@ -407,6 +480,36 @@ async function addPromo(){
 }
 async function togglePromo(id,on){try{await api("PUT","/admin/promotions/"+id,{active:on});toast(on?"Promo live":"Promo off");reload();}catch(e){toast(e.message,true);}}
 async function delPromo(id){ if(!confirm("Delete this promo?"))return; try{await api("DELETE","/admin/promotions/"+id);toast("Promo deleted");reload();}catch(e){toast(e.message,true);} }
+async function setLead(id,status){ try{await api("PUT","/admin/leads/"+id,{status});toast("Updated");render();}catch(e){toast(e.message,true);} }
+async function delLead(id){ if(!confirm("Delete this lead permanently?"))return; try{await api("DELETE","/admin/leads/"+id);toast("Lead deleted");render();}catch(e){toast(e.message,true);} }
+
+function currentSite(){const o={};SITE_FIELDS.forEach(([k])=>{const e=document.getElementById('w_'+k);if(e)o[k]=e.value;});return o;}
+function previewContent(){
+  const f=document.getElementById('prevFrame'); if(!f)return;
+  let doc; try{doc=f.contentWindow.document;}catch(_){return;}
+  if(!doc||!doc.body)return;
+  const c=currentSite();
+  Object.keys(c).forEach(k=>{
+    const v=c[k]; if(v==null||v==='')return;
+    if(k==='contactPhone'){const a=doc.getElementById('c-contactPhone');if(a){a.textContent='📞 '+v;a.href='tel:'+v.replace(/[^0-9+]/g,'');}return;}
+    if(k==='contactMobile'){const a=doc.getElementById('c-contactMobile');if(a){a.textContent='📞 '+v;a.href='tel:'+v.replace(/[^0-9+]/g,'');}return;}
+    if(k==='contactWhatsApp'){const a=doc.getElementById('c-contactWhatsApp');if(a){a.href='https://wa.me/'+v.replace(/[^0-9]/g,'');}return;}
+    if(k==='heroTitle'){doc.querySelectorAll('[data-c="heroTitle"]').forEach(el=>{
+      const w=String(v).trim().split(/\\s+/);el.textContent='';
+      if(w.length>2){el.appendChild(doc.createTextNode(w.slice(0,-2).join(' ')+' '));const sp=doc.createElement('span');sp.className='leaf';sp.textContent=w.slice(-2).join(' ');el.appendChild(sp);}
+      else{el.textContent=v;}});return;}
+    doc.querySelectorAll('[data-c="'+k+'"]').forEach(el=>{el.textContent=v;});
+  });
+}
+async function saveSite(){
+  const c=currentSite();
+  const leadEmail=document.getElementById('w_leadEmail').value.trim();
+  try{
+    await api("PUT","/admin/settings/site_content",c);
+    await api("PUT","/admin/settings/notifications",{...(STATE.notifications||{}),leadEmail});
+    toast("Website updated & published");reload();
+  }catch(e){toast(e.message,true);}
+}
 async function rotateKey(){
   const nk=document.getElementById('newkey').value.trim();
   try{await api("POST","/admin/change-key",{newKey:nk});toast("Key changed — sign in again");setTimeout(logout,900);}catch(e){toast(e.message,true);}

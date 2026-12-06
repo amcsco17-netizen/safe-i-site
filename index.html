@@ -695,9 +695,16 @@
       if(k==='contactPhone'){ const a=document.getElementById('c-contactPhone'); if(a){a.textContent='📞 '+v; a.href='tel:'+v.replace(/[^0-9+]/g,'');} return; }
       if(k==='contactMobile'){ const a=document.getElementById('c-contactMobile'); if(a){a.textContent='📞 '+v; a.href='tel:'+v.replace(/[^0-9+]/g,'');} return; }
       if(k==='contactWhatsApp'){ const a=document.getElementById('c-contactWhatsApp'); if(a){a.href='https://wa.me/'+v.replace(/[^0-9]/g,'');} return; }
-      document.querySelectorAll('[data-c="'+k+'"]').forEach(el=>{
-        if(k==='heroTitle'){ el.textContent=v; } else { el.textContent=v; }
-      });
+      if(k==='heroTitle'){
+        document.querySelectorAll('[data-c="heroTitle"]').forEach(el=>{
+          const w=String(v).trim().split(/\s+/); el.textContent='';
+          if(w.length>2){ el.appendChild(document.createTextNode(w.slice(0,-2).join(' ')+' '));
+            const sp=document.createElement('span'); sp.className='leaf'; sp.textContent=w.slice(-2).join(' '); el.appendChild(sp); }
+          else { el.textContent=v; }
+        });
+        return;
+      }
+      document.querySelectorAll('[data-c="'+k+'"]').forEach(el=>{ el.textContent=v; });
     });
   }
 
