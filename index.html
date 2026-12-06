@@ -132,9 +132,9 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow" style="color:var(--marigold)">Parental safety · 15 countries · DPDP-ready</span>
-      <h1>Safety your child <span class="leaf">can see.</span></h1>
-      <p class="lead">Safe-I protects your child from online risk, keeps them safe in the real world, and builds healthy screen-time habits — openly, with a visible indicator. Never hidden spyware.</p>
+      <span class="eyebrow" style="color:var(--marigold)" data-c="heroBadge">Parental safety · 15 countries · DPDP-ready</span>
+      <h1 data-c="heroTitle">Safety your child <span class="leaf">can see.</span></h1>
+      <p class="lead" data-c="heroSubtitle">Safe-I protects your child from online risk, keeps them safe in the real world, and builds healthy screen-time habits — openly, with a visible indicator. Never hidden spyware.</p>
       <div class="cta">
         <a class="btn primary" href="#pricing">Start free — 3-day trial ↗</a>
         <a class="btn ghost" href="#features">See all features</a>
@@ -202,8 +202,8 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Why Safe-I</span>
-      <h2>Keeping children safe shouldn't mean spying on them</h2>
-      <p>Today's children face real dangers — online predators, cyberbullying, harmful content, and the quiet harm of too much screen time. Most "monitoring" apps answer this by hiding and spying. That's illegal in most countries, bannable on app stores, and it breaks a child's trust. Safe-I takes the opposite path.</p>
+      <h2 data-c="whyTitle">Keeping children safe shouldn't mean spying on them</h2>
+      <p data-c="whyIntro">Today's children face real dangers — online predators, cyberbullying, harmful content, and the quiet harm of too much screen time. Most "monitoring" apps answer this by hiding and spying. That's illegal in most countries, bannable on app stores, and it breaks a child's trust. Safe-I takes the opposite path.</p>
     </div>
     <div class="why-grid">
       <div class="why-card reveal">
@@ -444,7 +444,7 @@
       <div class="reveal">
         <span class="eyebrow">Consultancy</span>
         <h2 style="font-size:clamp(24px,3vw,34px);color:var(--ink)">Child digital-safety consulting</h2>
-        <p style="color:var(--muted);margin-top:14px">Beyond the app, AMCS helps schools, housing societies, NGOs and companies build safe digital environments for the children in their care — practically, and within the law.</p>
+        <p style="color:var(--muted);margin-top:14px" data-c="consultancyIntro">Beyond the app, AMCS helps schools, housing societies, NGOs and companies build safe digital environments for the children in their care — practically, and within the law.</p>
         <p style="color:var(--muted)">We translate complex regulations like the DPDP Act into simple policies, train your people, and roll out Safe-I at scale with a clean, auditable consent trail.</p>
         <a class="btn primary" href="#contact" style="margin-top:8px">Talk to a consultant</a>
       </div>
@@ -486,15 +486,14 @@
       <span class="eyebrow" style="color:var(--marigold)">About us</span>
       <h2>Built by AMCS Pvt. Ltd.</h2>
     </div>
-    <p class="lead2 reveal">Safe-I is created by <b>AMCS Pvt. Ltd.</b>, a dynamic, forward-thinking company based in Gujarat, India. For years AMCS has specialised in marketing, distribution, consultancy and innovative solutions across FMCG, OTC, Pharma, Diagnostics and Medical Devices — backed by a team with over <b>200 years of combined expertise</b>.</p>
-    <p class="lead2 reveal" style="color:var(--onInk-muted);font-size:15px">We built Safe-I because the families we serve kept asking the same question: <em>how do I keep my child safe online without spying on them?</em> Safe-I is our answer — a safety platform that protects children and respects them, and that any parent, anywhere, can trust and use lawfully.</p>
+    <p class="lead2 reveal" data-c="aboutIntro">Safe-I is created by <b>AMCS Pvt. Ltd.</b>, a dynamic, forward-thinking company based in Gujarat, India. For years AMCS has specialised in marketing, distribution, consultancy and innovative solutions across FMCG, OTC, Pharma, Diagnostics and Medical Devices — backed by a team with over 200 years of combined expertise.</p>
 
     <div class="founder reveal">
-      <div class="founder-photo"><div class="av-lg">RS</div></div>
+      <div class="founder-photo"><div class="av-lg" id="founderAvatar">RS</div></div>
       <div class="founder-bio">
-        <h3>Rohit Sinha</h3>
-        <span class="role">Founder, Safe-I</span>
-        <p>Rohit brings over <b>26 years of leadership across corporate India</b>, with a career built on one belief: that technology and process should make people more effective — not more watched. His work improving the efficiency and performance of people and organisations shapes everything Safe-I stands for: protection that empowers children, rather than controls them.</p>
+        <h3 data-c="founderName">Rohit Sinha</h3>
+        <span class="role" data-c="founderRole">Founder, Safe-I</span>
+        <p data-c="founderBio">Rohit brings over 26 years of leadership across corporate India, with a career built on one belief: that technology and process should make people more effective — not more watched. His work improving the efficiency and performance of people and organisations shapes everything Safe-I stands for: protection that empowers children, rather than controls them.</p>
       </div>
     </div>
 
@@ -569,14 +568,16 @@
 <section class="cta-band" id="contact">
   <div class="wrap">
     <div class="reveal">
-      <h2>Give your child safety they can trust.</h2>
-      <p>Start free today — core protection costs nothing, and every paid plan comes with a 3-day trial. No spying. No tricks. Just safety, done right.</p>
+      <h2 data-c="ctaTitle">Give your child safety they can trust.</h2>
+      <p data-c="ctaText">Start free today — core protection costs nothing, and every paid plan comes with a 3-day trial. No spying. No tricks. Just safety, done right.</p>
       <div class="contact-row" style="margin-bottom:22px">
-        <a class="btn primary" href="#pricing">Get started free</a>
-        <a class="btn light" href="https://wa.me/919104433280" rel="noopener">💬 Chat on WhatsApp</a>
+        <a class="btn primary" href="#" onclick="openLead('purchase','');return false">Buy a plan</a>
+        <a class="btn light" href="#" onclick="openLead('interest','');return false">Register interest</a>
       </div>
       <div class="contact-row">
-        <a href="tel:+917983610700">📞 +91 79836 10700</a>
+        <a id="c-contactMobile" href="tel:+917069244433">📞 +91 70692 44433</a>
+        <a id="c-contactPhone" href="tel:+917983610700">📞 +91 79836 10700</a>
+        <a id="c-contactWhatsApp" href="https://wa.me/917069244433" rel="noopener">💬 WhatsApp</a>
         <a href="https://amcs.net.in" rel="noopener">🌐 amcs.net.in</a>
         <a href="https://www.instagram.com/amcs.pvt.ltd/" rel="noopener">📷 Instagram</a>
         <a href="https://www.facebook.com/amcspvtltd/" rel="noopener">👍 Facebook</a>
@@ -585,8 +586,50 @@
   </div>
 </section>
 
+<!-- ============ LEAD / PURCHASE MODAL ============ -->
+<div class="lead-modal" id="leadModal" onclick="if(event.target===this)closeLead()">
+  <div class="lead-card">
+    <button class="x" onclick="closeLead()" aria-label="Close">×</button>
+    <form id="leadForm">
+      <input type="hidden" id="leadKind" value="interest">
+      <input type="hidden" id="leadPlan" value="">
+      <h3 id="leadTitle">Register your interest</h3>
+      <p class="sub" id="leadSub">Tell us a little about you and we'll be in touch.</p>
+      <label for="leadName">Your name *</label>
+      <input id="leadName" type="text" required autocomplete="name" placeholder="Full name">
+      <label for="leadPhone">Mobile number</label>
+      <input id="leadPhone" type="tel" autocomplete="tel" placeholder="e.g. +91 98765 43210">
+      <label for="leadEmail">Email</label>
+      <input id="leadEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="leadMsg">Message (optional)</label>
+      <textarea id="leadMsg" rows="3" placeholder="How can we help?"></textarea>
+      <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">Give an email or a mobile number so we can reach you.</p>
+      <button type="submit" class="btn primary send" id="leadSubmit">Send</button>
+    </form>
+    <div class="lead-done" id="leadDone" style="display:none">
+      <div class="tick">✅</div>
+      <h3>Thank you!</h3>
+      <p class="sub">Your details have reached the Safe-I team. We'll be in touch very soon.</p>
+      <button class="btn light send" onclick="closeLead()">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ FOOTER ============ -->
 <style>
+  .lead-modal{position:fixed;inset:0;background:rgba(14,59,67,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:200;padding:18px}
+  .lead-modal.open{display:flex}
+  .lead-card{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:28px;box-shadow:0 30px 80px rgba(14,59,67,.35);position:relative;max-height:92vh;overflow:auto}
+  .lead-card h3{font-size:22px;margin:0 0 6px;color:var(--ink)}
+  .lead-card .sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
+  .lead-card label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:12px 0 5px}
+  .lead-card input,.lead-card textarea{width:100%;border:1.5px solid #dcd8cf;border-radius:11px;padding:11px 13px;font-size:15px;font-family:inherit;background:var(--paper);box-sizing:border-box}
+  .lead-card input:focus,.lead-card textarea:focus{outline:none;border-color:var(--marigold)}
+  .lead-card .x{position:absolute;top:14px;right:16px;border:none;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+  .lead-card .send{margin-top:18px;width:100%;justify-content:center;border:none;cursor:pointer;font-size:15px}
+  .lead-done{text-align:center;padding:14px 0}
+  .lead-done .tick{font-size:46px}
+  .lead-done h3{margin:8px 0 6px}
   footer{background:var(--ink-2);color:var(--onInk-muted);padding:40px 0;font-size:13.5px}
   footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
   footer a{color:var(--onInk-muted);text-decoration:none}footer a:hover{color:#fff}
@@ -630,7 +673,7 @@
         <div class="price">${money(p.price_monthly,p.currency)}<small>/mo</small></div>
         <div class="tag">${p.tagline||''} · ${p.trial_days||3}-day trial</div>
         <ul>${names.map(n=>`<li>${n}</li>`).join('')}</ul>
-        <a class="btn ${feat?'primary':'light'}" href="https://safe-i.in/admin/" style="justify-content:center">Choose ${p.name}</a>
+        <a class="btn ${feat?'primary':'light'}" href="#" onclick="openLead('purchase','${p.name.replace(/'/g,"")}');return false" style="justify-content:center">Choose ${p.name}</a>
       </div>`;
     }).join('');
   }
@@ -638,10 +681,63 @@
   fetch('https://lzpanawkkbwuwzaogtao.supabase.co/functions/v1/admin/catalog')
     .then(r=>r.ok?r.json():Promise.reject())
     .then(d=>{
+      applyContent(d.siteContent||{});
       if(!d.plans||!d.plans.length) return;
       const names={}; (d.features||[]).forEach(f=>names[f.id]=f.name);
       renderPlans(d.plans, names);
     }).catch(()=>{/* keep fallback */});
+
+  // ---- Live editable content (managed from the admin backend) ----
+  function applyContent(c){
+    Object.keys(c||{}).forEach(k=>{
+      const v = c[k]; if(v===null||v===undefined||v==='') return;
+      // links handled by id
+      if(k==='contactPhone'){ const a=document.getElementById('c-contactPhone'); if(a){a.textContent='📞 '+v; a.href='tel:'+v.replace(/[^0-9+]/g,'');} return; }
+      if(k==='contactMobile'){ const a=document.getElementById('c-contactMobile'); if(a){a.textContent='📞 '+v; a.href='tel:'+v.replace(/[^0-9+]/g,'');} return; }
+      if(k==='contactWhatsApp'){ const a=document.getElementById('c-contactWhatsApp'); if(a){a.href='https://wa.me/'+v.replace(/[^0-9]/g,'');} return; }
+      document.querySelectorAll('[data-c="'+k+'"]').forEach(el=>{
+        if(k==='heroTitle'){ el.textContent=v; } else { el.textContent=v; }
+      });
+    });
+  }
+
+  // ---- Enquiry / purchase lead capture ----
+  const LEAD_API='https://lzpanawkkbwuwzaogtao.supabase.co/functions/v1/admin/lead';
+  window.openLead=function(kind,plan){
+    document.getElementById('leadKind').value=kind;
+    document.getElementById('leadPlan').value=plan||'';
+    document.getElementById('leadTitle').textContent = kind==='purchase' ? (plan?('Buy '+plan):'Buy a plan') : 'Register your interest';
+    document.getElementById('leadSub').textContent = kind==='purchase'
+      ? 'Share your details and the Safe-I team will set you up and confirm payment. Your information comes straight to us — never to anyone else.'
+      : 'Tell us a little about you and we\'ll be in touch. No spam, ever.';
+    document.getElementById('leadMsg').value='';
+    document.getElementById('leadForm').reset();
+    document.getElementById('leadKind').value=kind;
+    document.getElementById('leadPlan').value=plan||'';
+    document.getElementById('leadDone').style.display='none';
+    document.getElementById('leadForm').style.display='';
+    document.getElementById('leadModal').classList.add('open');
+  };
+  window.closeLead=function(){ document.getElementById('leadModal').classList.remove('open'); };
+  document.getElementById('leadForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn=document.getElementById('leadSubmit'); btn.disabled=true; btn.textContent='Sending…';
+    const body={
+      name:document.getElementById('leadName').value.trim(),
+      email:document.getElementById('leadEmail').value.trim(),
+      phone:document.getElementById('leadPhone').value.trim(),
+      plan:document.getElementById('leadPlan').value,
+      message:document.getElementById('leadMsg').value.trim(),
+      kind:document.getElementById('leadKind').value
+    };
+    try{
+      const r=await fetch(LEAD_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+      const d=await r.json().catch(()=>({}));
+      if(r.ok){ document.getElementById('leadForm').style.display='none'; document.getElementById('leadDone').style.display=''; }
+      else { alert(d.error||'Something went wrong. Please try again.'); }
+    }catch(_){ alert('Network error. Please try again.'); }
+    btn.disabled=false; btn.textContent='Send';
+  });
 </script>
 </body>
 </html>
