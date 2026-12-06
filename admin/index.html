@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Safe-I — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E3B43; --ink-2:#0a2e34; --marigold:#F2A541; --leaf:#2E9E6A;
+    --paper:#F7F5F0; --card:#ffffff; --line:#e7e2d8; --muted:#6b7772; --danger:#c0442e;
+    --radius:14px; --shadow:0 1px 2px rgba(14,59,67,.06),0 8px 24px rgba(14,59,67,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Lexend,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:var(--ink)}
+  /* login */
+  #login{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(1200px 600px at 70% -10%,#17535d,var(--ink))}
+  .login-card{background:var(--card);padding:34px 32px;border-radius:18px;width:min(380px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.02em}
+  .dot{width:11px;height:11px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(46,158,106,.18)}
+  input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--marigold);outline-offset:1px;border-color:transparent}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px;font-weight:500}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:#fff}
+  .btn:hover{background:var(--ink-2)}
+  .btn.accent{background:var(--marigold);color:#3a2a06}
+  .btn.go{background:var(--leaf);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.danger{background:transparent;color:var(--danger);border:1px solid #e9c7c0}
+  .btn.danger:hover{background:var(--danger);color:#fff}
+  .btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+  /* shell */
+  #app{display:none;grid-template-columns:230px 1fr;min-height:100vh}
+  aside{background:var(--ink);color:#dfeceb;padding:22px 16px;position:sticky;top:0;height:100vh}
+  aside .brand{color:#fff;margin-bottom:22px}
+  nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;color:#bcd2d0;padding:10px 12px;border-radius:10px;font:inherit;font-size:14.5px;cursor:pointer;margin-bottom:2px}
+  nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+  nav button.active{background:var(--marigold);color:#3a2a06;font-weight:600}
+  main{padding:30px 34px;max-width:1040px}
+  h1{font-size:22px;margin:0 0 3px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:150px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .kpi .n{font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .kpi .l{color:var(--muted);font-size:13px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+  .pill.on{background:rgba(46,158,106,.14);color:#1c6e49}
+  .pill.off{background:#eee;color:#888}
+  .tag{display:inline-block;background:#eef3f2;color:#2a564f;border-radius:999px;padding:3px 9px;font-size:12px;margin:2px 4px 2px 0}
+  .planhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .price{font-size:26px;font-weight:700}
+  .muted{color:var(--muted)}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:.25s;z-index:50;font-size:14px}
+  .toast.show{opacity:1}
+  .toast.err{background:var(--danger)}
+  .swatch{display:inline-block;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);vertical-align:middle;margin-right:8px}
+  .feat-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;margin-top:8px}
+  .feat-pick label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-size:13.5px;font-weight:400}
+  .feat-pick input{width:auto}
+  .inline{display:flex;gap:8px;align-items:center}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .section{display:none}
+  .section.active{display:block}
+  details summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+  @media(max-width:760px){#app{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:20px}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-card">
+    <div class="brand"><span class="dot"></span> Safe-I <span style="color:var(--muted);font-weight:500;font-size:15px">Admin</span></div>
+    <p class="sub" style="margin:10px 0 4px">Sign in with your admin key.</p>
+    <label>Admin key</label>
+    <input id="keyInput" type="password" placeholder="safei_admin_…" autocomplete="off" />
+    <div id="loginErr" style="color:var(--danger);font-size:13px;min-height:18px;margin-top:8px"></div>
+    <button class="btn accent" style="width:100%;margin-top:6px" onclick="login()">Sign in</button>
+    <p class="hint" style="margin-top:14px">Your key is checked against a hash on the server and is never stored in plain text.</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <aside>
+    <div class="brand"><span class="dot"></span> Safe-I</div>
+    <nav id="nav"></nav>
+    <button class="btn ghost" style="width:100%;margin-top:18px;color:#cfe0de;border-color:#2b5a61" onclick="logout()">Sign out</button>
+  </aside>
+  <main>
+    <div id="sections"></div>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const API = "https://lzpanawkkbwuwzaogtao.supabase.co/functions/v1/admin";
+let KEY = sessionStorage.getItem("safei_admin_key") || "";
+let STATE = null;
+let CUR = "dashboard";
+
+const NAV = [
+  ["dashboard","Dashboard"],
+  ["plans","Plans & Pricing"],
+  ["features","Features"],
+  ["branding","Branding & Fonts"],
+  ["promos","Promotions & Ads"],
+  ["licensing","Licensing"],
+  ["integrations","Integrations"],
+  ["compliance","Compliance"],
+  ["settings","Settings"],
+];
+
+function toast(msg,err){const t=document.getElementById("toast");t.textContent=msg;t.className="toast show"+(err?" err":"");setTimeout(()=>t.className="toast",2200);}
+async function api(method,path,body){
+  const r=await fetch(API+path,{method,headers:{"content-type":"application/json","authorization":"Bearer "+KEY},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){logout();throw new Error("Unauthorized");}
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||("HTTP "+r.status));
+  return d;
+}
+async function login(){
+  KEY=document.getElementById("keyInput").value.trim();
+  document.getElementById("loginErr").textContent="";
+  try{ await api("GET","/admin/me"); sessionStorage.setItem("safei_admin_key",KEY); start(); }
+  catch(e){ document.getElementById("loginErr").textContent="That key was not accepted."; }
+}
+function logout(){ sessionStorage.removeItem("safei_admin_key"); KEY=""; document.getElementById("app").style.display="none"; document.getElementById("login").style.display="grid"; }
+
+async function reload(){ STATE=await api("GET","/admin/state"); render(); }
+async function start(){
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="grid";
+  const nav=document.getElementById("nav");
+  nav.innerHTML=NAV.map(([id,label])=>`<button data-id="${id}" class="${id===CUR?'active':''}" onclick="go('${id}')">${label}</button>`).join("");
+  await reload();
+}
+function go(id){CUR=id;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.id===id));render();}
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=(n,c)=>`${c==='INR'?'₹':c+' '}${Number(n).toLocaleString('en-IN')}`;
+
+function render(){
+  const s=STATE; const el=document.getElementById("sections");
+  if(CUR==="dashboard"){
+    el.innerHTML=`<h1>Dashboard</h1><p class="sub">Live control centre for the Safe-I app.</p>
+    <div class="grid3">
+      <div class="kpi"><div class="n">${s.plans.length}</div><div class="l">Plans</div></div>
+      <div class="kpi"><div class="n">${s.features.length}</div><div class="l">Features in catalogue</div></div>
+      <div class="kpi"><div class="n">${s.promotions.filter(p=>p.active).length}</div><div class="l">Active promotions</div></div>
+      <div class="kpi"><div class="n" style="color:var(--leaf)">●</div><div class="l">Backend API — <span id="apiok">checking…</span></div></div>
+    </div>
+    <div class="card"><b>Quick pricing preview</b><div class="row" style="margin-top:12px">
+    ${s.plans.map(p=>`<div style="flex:1;min-width:180px;border:1px solid var(--line);border-radius:12px;padding:14px">
+      <div class="planhead"><b>${esc(p.name)}</b>${p.badge?`<span class="tag">${esc(p.badge)}</span>`:''}</div>
+      <div class="price">${money(p.price_monthly,p.currency)}<span class="muted" style="font-size:13px">/mo</span></div>
+      <div class="muted" style="font-size:13px">${p.features.length} features · ${p.trial_days}-day trial</div></div>`).join("")}
+    </div></div>`;
+    fetch(API+"/health").then(r=>r.json()).then(()=>document.getElementById("apiok").textContent="online").catch(()=>document.getElementById("apiok").textContent="offline");
+  }
+
+  if(CUR==="plans"){
+    el.innerHTML=`<h1>Plans & Pricing</h1><p class="sub">Silver, Gold, Platinum — edit prices, trial, features. Add or remove plans.</p>
+    <div id="plansWrap"></div>
+    <div class="card"><b>Add a plan</b>
+      <div class="row" style="margin-top:10px">
+        <div><label>ID (slug)</label><input id="np_id" placeholder="e.g. family"></div>
+        <div><label>Name</label><input id="np_name" placeholder="Family"></div>
+        <div><label>Monthly price</label><input id="np_pm" type="number" value="0"></div>
+        <div><label>Yearly price</label><input id="np_py" type="number" value="0"></div>
+      </div>
+      <button class="btn accent" style="margin-top:12px" onclick="addPlan()">Add plan</button>
+    </div>`;
+    document.getElementById("plansWrap").innerHTML=s.plans.map(planCard).join("");
+  }
+
+  if(CUR==="features"){
+    el.innerHTML=`<h1>Features</h1><p class="sub">The feature catalogue. Add, edit or delete — these are what plans are built from.</p>
+    <div class="card"><table><thead><tr><th>Feature</th><th>Category</th><th>Active</th><th></th></tr></thead><tbody>
+    ${s.features.map(f=>`<tr>
+      <td><b>${esc(f.name)}</b><div class="muted" style="font-size:12.5px">${esc(f.id)} — ${esc(f.description)}</div></td>
+      <td><span class="tag">${esc(f.category)}</span></td>
+      <td><span class="pill ${f.active?'on':'off'}">${f.active?'on':'off'}</span></td>
+      <td style="white-space:nowrap">
+        <button class="btn ghost sm" onclick='editFeature(${JSON.stringify(f)})'>Edit</button>
+        <button class="btn danger sm" onclick="delFeature('${esc(f.id)}')">Delete</button>
+      </td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="card"><b>Add a feature</b>
+      <div class="row" style="margin-top:10px">
+        <div><label>ID (slug)</label><input id="nf_id" placeholder="e.g. night_mode"></div>
+        <div><label>Name</label><input id="nf_name" placeholder="Night mode"></div>
+        <div><label>Category</label><input id="nf_cat" placeholder="wellbeing"></div>
+      </div>
+      <label>Description</label><input id="nf_desc" placeholder="What this feature does">
+      <button class="btn accent" style="margin-top:12px" onclick="addFeature()">Add feature</button>
+    </div>`;
+  }
+
+  if(CUR==="branding"){
+    const b=s.branding||{};
+    const fonts=["Lexend","Inter","Poppins","Nunito","Rubik","Manrope","Mulish","DM Sans","Work Sans","Source Sans 3"];
+    el.innerHTML=`<h1>Branding & Fonts</h1><p class="sub">Name, wordmark, font and colours the app and pages use.</p>
+    <div class="card">
+      <div class="row">
+        <div><label>App name</label><input id="b_appName" value="${esc(b.appName)}"></div>
+        <div><label>Logo / wordmark text</label><input id="b_logoText" value="${esc(b.logoText)}"></div>
+      </div>
+      <label>Tagline</label><input id="b_tagline" value="${esc(b.tagline)}">
+      <div class="row" style="margin-top:4px">
+        <div><label>Font family</label><select id="b_fontFamily">${fonts.map(f=>`<option ${f===b.fontFamily?'selected':''}>${f}</option>`).join("")}</select></div>
+        <div><label>Primary (ink)</label><div class="inline"><span class="swatch" id="sw1" style="background:${esc(b.primaryColor)}"></span><input id="b_primaryColor" value="${esc(b.primaryColor)}" oninput="document.getElementById('sw1').style.background=this.value"></div></div>
+        <div><label>Accent</label><div class="inline"><span class="swatch" id="sw2" style="background:${esc(b.accentColor)}"></span><input id="b_accentColor" value="${esc(b.accentColor)}" oninput="document.getElementById('sw2').style.background=this.value"></div></div>
+        <div><label>Safety (light)</label><div class="inline"><span class="swatch" id="sw3" style="background:${esc(b.safetyColor)}"></span><input id="b_safetyColor" value="${esc(b.safetyColor)}" oninput="document.getElementById('sw3').style.background=this.value"></div></div>
+      </div>
+      <button class="btn go" style="margin-top:14px" onclick="saveSettings('branding',['appName','logoText','tagline','fontFamily','primaryColor','accentColor','safetyColor'],'b_')">Save branding</button>
+      <p class="hint">Font list is Google Fonts the app can load. Pick one and the app picks it up on next launch.</p>
+    </div>`;
+  }
+
+  if(CUR==="promos"){
+    const ads=s.ads||{};
+    el.innerHTML=`<h1>Promotions & Ads</h1><p class="sub">Discount codes, launch offers and in-app promo/ad settings.</p>
+    <div class="card"><b>Promo codes</b><table style="margin-top:10px"><thead><tr><th>Code</th><th>Off</th><th>Active</th><th></th></tr></thead><tbody>
+    ${s.promotions.map(p=>`<tr><td><b>${esc(p.code)}</b><div class="muted" style="font-size:12.5px">${esc(p.description)}</div></td>
+      <td>${p.percent_off}%</td><td><span class="pill ${p.active?'on':'off'}">${p.active?'live':'off'}</span></td>
+      <td style="white-space:nowrap">
+      <button class="btn ghost sm" onclick="togglePromo('${p.id}',${!p.active})">${p.active?'Disable':'Enable'}</button>
+      <button class="btn danger sm" onclick="delPromo('${p.id}')">Delete</button></td></tr>`).join("")}
+    </tbody></table>
+    <div class="row" style="margin-top:12px">
+      <div><label>New code</label><input id="pr_code" placeholder="DIWALI25"></div>
+      <div><label>% off</label><input id="pr_off" type="number" value="10"></div>
+      <div style="flex:2"><label>Description</label><input id="pr_desc" placeholder="Festive offer"></div>
+    </div><button class="btn accent" style="margin-top:10px" onclick="addPromo()">Add promo</button></div>
+
+    <div class="card"><b>In-app ads / promo banner</b>
+      <label class="inline" style="margin-top:10px"><input type="checkbox" id="ad_enabled" ${ads.enabled?'checked':''} style="width:auto"> Show ads / promo banner in the app</label>
+      <div class="row" style="margin-top:8px">
+        <div><label>Provider</label><input id="ad_provider" value="${esc(ads.provider)}" placeholder="e.g. house / admob"></div>
+        <div style="flex:2"><label>Banner text</label><input id="ad_bannerText" value="${esc(ads.bannerText)}" placeholder="Upgrade to Gold this week — 20% off"></div>
+      </div>
+      <button class="btn go" style="margin-top:12px" onclick="saveAds()">Save ad settings</button>
+      <p class="hint">Keep ads off tiers that pay for an ad-free experience. By default only Silver sees promos.</p>
+    </div>`;
+  }
+
+  if(CUR==="licensing"){
+    const l=s.licensing||{};
+    el.innerHTML=`<h1>Licensing</h1><p class="sub">Commercial terms: subscription, white-label and reseller.</p>
+    <div class="card">
+      <div class="row">
+        <div><label>Model</label><input id="l_model" value="${esc(l.model)}" placeholder="subscription"></div>
+        <div><label>Currency</label><input id="l_currency" value="${esc(l.currency)}"></div>
+        <div><label>White-label setup fee</label><input id="l_whiteLabelSetupFee" type="number" value="${esc(l.whiteLabelSetupFee)}"></div>
+      </div>
+      <div class="row">
+        <div><label>Reseller monthly fee</label><input id="l_resellerMonthlyFee" type="number" value="${esc(l.resellerMonthlyFee)}"></div>
+        <div><label>Revenue share %</label><input id="l_revenueSharePercent" type="number" value="${esc(l.revenueSharePercent)}"></div>
+        <div><label>Commercial use</label><select id="l_commercialUse"><option value="true" ${l.commercialUse?'selected':''}>Allowed</option><option value="false" ${!l.commercialUse?'selected':''}>Not allowed</option></select></div>
+      </div>
+      <label>License note</label><textarea id="l_licenseNote" rows="3">${esc(l.licenseNote)}</textarea>
+      <button class="btn go" style="margin-top:12px" onclick="saveLicensing()">Save licensing</button>
+    </div>`;
+  }
+
+  if(CUR==="integrations"){
+    const i=s.integrations||{};
+    const tog=(k,label)=>`<label class="inline" style="margin:6px 0"><input type="checkbox" id="i_${k}" ${i[k]?'checked':''} style="width:auto"> ${label}</label>`;
+    el.innerHTML=`<h1>Integrations</h1><p class="sub">Connect other apps and services. Toggle what the app offers.</p>
+    <div class="card">
+      ${tog('googleLogin','Google login')}
+      ${tog('appleLogin','Apple login')}
+      ${tog('razorpay','Razorpay payments (India)')}
+      ${tog('stripe','Stripe payments (international)')}
+      <label>Webhook URL (notify another app on events)</label><input id="i_webhookUrl" value="${esc(i.webhookUrl)}" placeholder="https://…">
+      <button class="btn go" style="margin-top:12px" onclick="saveIntegrations()">Save integrations</button>
+      <p class="hint">These are provisions the app reads. Live payment/login keys are set in each provider and in the app build.</p>
+    </div>`;
+  }
+
+  if(CUR==="compliance"){
+    el.innerHTML=`<h1>Compliance</h1><p class="sub">India and international legal settings.</p>
+    <div class="card">
+      <p>Country rules (consent age, data region, location-history, retention, verification, emergency numbers) are tuned in the backend control file <code>edge/config/safe-i.config.ts</code> — India is pre-filled; every supported country can be edited there, then redeployed.</p>
+      <p class="muted" style="font-size:13.5px">Supported: India, United States, United Kingdom, Germany, France, Spain, Italy, Netherlands, Ireland, Canada, Australia, Brazil, UAE, Singapore, Saudi Arabia.</p>
+      <p><b>Fixed by design:</b> the app is always visible to the child with a live indicator — covert/hidden mode is never offered, to stay inside child-protection law and Google Play policy.</p>
+    </div>`;
+  }
+
+  if(CUR==="settings"){
+    el.innerHTML=`<h1>Settings</h1><p class="sub">Admin access.</p>
+    <div class="card"><b>Rotate admin key</b>
+      <label>New admin key (min 12 chars)</label><input id="newkey" type="password" placeholder="new key">
+      <button class="btn accent" style="margin-top:12px" onclick="rotateKey()">Change key</button>
+      <p class="hint">After changing, you'll sign in again with the new key. Store it safely — it can't be recovered, only reset here.</p>
+    </div>`;
+  }
+}
+
+function planCard(p){
+  const feats=STATE.features;
+  return `<div class="card">
+    <div class="planhead"><div><input value="${esc(p.name)}" id="pn_${p.id}" style="font-weight:700;font-size:17px;max-width:220px"> <span class="muted">(${esc(p.id)})</span></div>
+      <div class="inline"><span class="pill ${p.active?'on':'off'}">${p.active?'active':'hidden'}</span>${p.badge?`<span class="tag">${esc(p.badge)}</span>`:''}</div></div>
+    <div class="row" style="margin-top:10px">
+      <div><label>Tagline</label><input id="pt_${p.id}" value="${esc(p.tagline)}"></div>
+      <div><label>Badge</label><input id="pb_${p.id}" value="${esc(p.badge)}"></div>
+      <div><label>Currency</label><input id="pc_${p.id}" value="${esc(p.currency)}"></div>
+      <div><label>Trial days</label><input id="pd_${p.id}" type="number" value="${p.trial_days}"></div>
+    </div>
+    <div class="row">
+      <div><label>Monthly price</label><input id="pm_${p.id}" type="number" value="${p.price_monthly}"></div>
+      <div><label>Yearly price</label><input id="py_${p.id}" type="number" value="${p.price_yearly}"></div>
+      <div><label>Active</label><select id="pa_${p.id}"><option value="true" ${p.active?'selected':''}>Yes</option><option value="false" ${!p.active?'selected':''}>No</option></select></div>
+    </div>
+    <details style="margin-top:10px"><summary>Features in this plan (${p.features.length})</summary>
+      <div class="feat-pick">${feats.map(f=>`<label><input type="checkbox" data-plan="${p.id}" value="${f.id}" ${p.features.includes(f.id)?'checked':''}> ${esc(f.name)}</label>`).join("")}</div>
+    </details>
+    <div style="margin-top:14px" class="inline">
+      <button class="btn go" onclick="savePlan('${p.id}')">Save</button>
+      <button class="btn danger" onclick="delPlan('${p.id}')">Delete plan</button>
+    </div>
+  </div>`;
+}
+
+// ---- actions ----
+async function savePlan(id){
+  const g=x=>document.getElementById(x+id).value;
+  try{
+    await api("PUT","/admin/plans/"+id,{name:g('pn_'),tagline:g('pt_'),badge:g('pb_'),currency:g('pc_'),trial_days:+g('pd_'),price_monthly:+g('pm_'),price_yearly:+g('py_'),active:g('pa_')==='true'});
+    const ids=[...document.querySelectorAll(`input[data-plan="${id}"]:checked`)].map(c=>c.value);
+    await api("PUT","/admin/plans/"+id+"/features",{featureIds:ids});
+    toast("Plan saved"); reload();
+  }catch(e){toast(e.message,true);}
+}
+async function addPlan(){
+  const v=x=>document.getElementById(x).value;
+  try{await api("POST","/admin/plans",{id:v('np_id').trim(),name:v('np_name'),price_monthly:+v('np_pm'),price_yearly:+v('np_py'),sort:STATE.plans.length+1});toast("Plan added");reload();}
+  catch(e){toast(e.message,true);}
+}
+async function delPlan(id){ if(!confirm("Delete plan "+id+"?"))return; try{await api("DELETE","/admin/plans/"+id);toast("Plan deleted");reload();}catch(e){toast(e.message,true);} }
+
+async function addFeature(){
+  const v=x=>document.getElementById(x).value;
+  try{await api("POST","/admin/features",{id:v('nf_id').trim(),name:v('nf_name'),category:v('nf_cat')||'safety',description:v('nf_desc'),sort:STATE.features.length+1});toast("Feature added");reload();}
+  catch(e){toast(e.message,true);}
+}
+async function editFeature(f){
+  const name=prompt("Feature name:",f.name); if(name===null)return;
+  const desc=prompt("Description:",f.description); if(desc===null)return;
+  const cat=prompt("Category:",f.category); if(cat===null)return;
+  try{await api("PUT","/admin/features/"+f.id,{name,description:desc,category:cat});toast("Feature updated");reload();}catch(e){toast(e.message,true);}
+}
+async function delFeature(id){ if(!confirm("Delete feature "+id+"? It will be removed from all plans."))return; try{await api("DELETE","/admin/features/"+id);toast("Feature deleted");reload();}catch(e){toast(e.message,true);} }
+
+async function saveSettings(key,fields,prefix){
+  const val={}; fields.forEach(f=>val[f]=document.getElementById(prefix+f).value);
+  try{await api("PUT","/admin/settings/"+key,val);toast("Saved");reload();}catch(e){toast(e.message,true);}
+}
+async function saveAds(){
+  const val={enabled:document.getElementById('ad_enabled').checked,provider:document.getElementById('ad_provider').value,bannerText:document.getElementById('ad_bannerText').value,showToTiers:(STATE.ads.showToTiers||['silver'])};
+  try{await api("PUT","/admin/settings/ads",val);toast("Ad settings saved");reload();}catch(e){toast(e.message,true);}
+}
+async function saveLicensing(){
+  const g=x=>document.getElementById(x).value;
+  const val={model:g('l_model'),currency:g('l_currency'),whiteLabelSetupFee:+g('l_whiteLabelSetupFee'),resellerMonthlyFee:+g('l_resellerMonthlyFee'),revenueSharePercent:+g('l_revenueSharePercent'),commercialUse:g('l_commercialUse')==='true',licenseNote:g('l_licenseNote')};
+  try{await api("PUT","/admin/settings/licensing",val);toast("Licensing saved");reload();}catch(e){toast(e.message,true);}
+}
+async function saveIntegrations(){
+  const val={googleLogin:document.getElementById('i_googleLogin').checked,appleLogin:document.getElementById('i_appleLogin').checked,razorpay:document.getElementById('i_razorpay').checked,stripe:document.getElementById('i_stripe').checked,webhookUrl:document.getElementById('i_webhookUrl').value};
+  try{await api("PUT","/admin/settings/integrations",val);toast("Integrations saved");reload();}catch(e){toast(e.message,true);}
+}
+async function addPromo(){
+  const v=x=>document.getElementById(x).value;
+  try{await api("POST","/admin/promotions",{code:v('pr_code').trim(),percent_off:+v('pr_off'),description:v('pr_desc'),active:false});toast("Promo added");reload();}catch(e){toast(e.message,true);}
+}
+async function togglePromo(id,on){try{await api("PUT","/admin/promotions/"+id,{active:on});toast(on?"Promo live":"Promo off");reload();}catch(e){toast(e.message,true);}}
+async function delPromo(id){ if(!confirm("Delete this promo?"))return; try{await api("DELETE","/admin/promotions/"+id);toast("Promo deleted");reload();}catch(e){toast(e.message,true);} }
+async function rotateKey(){
+  const nk=document.getElementById('newkey').value.trim();
+  try{await api("POST","/admin/change-key",{newKey:nk});toast("Key changed — sign in again");setTimeout(logout,900);}catch(e){toast(e.message,true);}
+}
+
+document.getElementById("keyInput").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+if(KEY){ api("GET","/admin/me").then(start).catch(logout); }
+</script>
+</body>
+</html>
